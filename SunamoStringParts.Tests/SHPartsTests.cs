@@ -1,4 +1,4 @@
-﻿namespace SunamoStringParts.Tests;
+namespace SunamoStringParts.Tests;
 
 /// <summary>
 /// Tests for <see cref="SHParts"/> string partitioning methods.
@@ -135,5 +135,14 @@ public class SHPartsTests
         var text = "nodelimiter";
         var result = SHParts.KeepAfterLast(text, ".");
         Assert.Equal("nodelimiter", result);
+    }
+
+    /// <summary>
+    /// Tests that RemoveAfterLast can keep the delimiter.
+    /// </summary>
+    [Fact]
+    public void RemoveAfterLastKeepingDelimiterTest()
+    {
+        Assert.Equal("a/b/", SHParts.RemoveAfterLast("a/b/c", "/", true));
     }
 }
