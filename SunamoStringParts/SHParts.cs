@@ -6,24 +6,21 @@ namespace SunamoStringParts;
 public class SHParts
 {
     /// <summary>
-    /// Remove after last.
+    /// Removes everything after the last occurrence of the delimiter.
     /// </summary>
-    /// <param name="text">The text.</param>
+    /// <param name="text">The text; it is trimmed first.</param>
     /// <param name="delimiter">The delimiter.</param>
-    /// <returns>The remove after last result.</returns>
-    public static string RemoveAfterLast(string text, object delimiter)
+    /// <param name="isKeepingDelimiter">True keeps the delimiter at the end of the result.</param>
+    /// <returns>The shortened text, or the trimmed text when the delimiter is missing.</returns>
+    public static string RemoveAfterLast(string text, object delimiter, bool isKeepingDelimiter = false)
     {
         text = text.Trim();
 
         var delimiterText = delimiter.ToString() ?? string.Empty;
-        var index = text.LastIndexOf(delimiterText);
-        if (index != -1)
-        {
-            var result = text.Substring(0, index);
-            return result;
-        }
+        var index = text.LastIndexOf(delimiterText, StringComparison.Ordinal);
+        if (index == -1) return text;
 
-        return text;
+        return text.Substring(0, isKeepingDelimiter ? index + delimiterText.Length : index);
     }
 
     /// <summary>

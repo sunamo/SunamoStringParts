@@ -4,7 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-    <Version>26.5.18.4</Version>
+    <Version>26.12.7.1</Version>
     <Description>Removing / keeping parts of the string according to the position of the substring
       in it</Description>
     <Authors>www.sunamo.cz</Authors>
